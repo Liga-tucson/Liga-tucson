@@ -3892,7 +3892,26 @@ function obtenerZonaDescensoAnual() {
    PLAY-OFF
    ========================================================= */
 
-const resultadosPlayoff = [];
+const resultadosPlayoff = [
+  {
+    local: "Unión Simoca",
+    visitante: "Famaillá",
+    golesLocal: 2,
+    golesVisitante: 0
+  },
+  {
+    local: "Graneros",
+    visitante: "Ateneo Parroquial Alderetes",
+    golesLocal: 1,
+    golesVisitante: 0
+  },
+  {
+    local: "San Martín",
+    visitante: "Alto Verde",
+    golesLocal: 0,
+    golesVisitante: 2
+  }
+];
 
 function generarClasificacionPlayoff() {
 
