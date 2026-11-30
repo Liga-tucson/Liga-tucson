@@ -3911,6 +3911,42 @@ const resultadosPlayoff = [
     golesLocal: 0,
     golesVisitante: 2
   }
+    {
+    local: "Jorge Newbery",
+    visitante: "Santa Ana",
+    golesLocal: 1,
+    golesVisitante: 0
+  },
+  {
+    local: "Bella Vista",
+    visitante: "San Lorenzo (SA)",
+    golesLocal: 0,
+    golesVisitante: 1
+  },
+  {
+    local: "Talleres",
+    visitante: "Central Norte",
+    golesLocal: 1,
+    golesVisitante: 2
+  },
+  {
+    local: "San Antonio",
+    visitante: "San Juan",
+    golesLocal: 1,
+    golesVisitante: 0
+  },
+  {
+    local: "Atlético Concepción",
+    visitante: "Sportivo Guzmán",
+    golesLocal: 1,
+    golesVisitante: 0
+  },
+  {
+    local: "Almirante Brown",
+    visitante: "Villa Mitre",
+    golesLocal: 0,
+    golesVisitante: 1
+  }
 ];
 
 function generarClasificacionPlayoff() {
