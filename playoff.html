@@ -761,19 +761,29 @@ function crearCrucesPorRanking(equipos,prefijo,ronda){
 
 /* OCTAVOS */
 
+
 function crearOctavos(primeraRonda){
-  const ganadores=primeraRonda.map(p=>obtenerGanador(p,"primeraRonda"));
 
-  if(ganadores.length!==10 || ganadores.some(g=>!g)) return [];
+  const crucesOficiales = [
+    ["Argentinos del Norte", "Alto Verde"],
+    ["Unión del Norte", "Central Norte"],
+    ["Jorge Newbery", "Graneros"],
+    ["Unión Simoca", "San Antonio"],
+    ["Deportivo Aguilares", "San Lorenzo (SA)"],
+    ["Estación Experimental", "Villa Mitre"],
+    ["Concepción FC", "San Ramón"],
+    ["San Fernando", "Atlético Concepción"]
+  ];
 
-  const primeros=obtenerPrimerosDeZona().map(nombreEquipo);
-  if(primeros.length!==6) return [];
+  return crucesOficiales.map((cruce,index)=>({
+    id:"O-"+(index+1),
+    local:cruce[0],
+    visitante:cruce[1],
+    ronda:"segundaRonda"
+  }));
 
-  const clasificados=ordenarPorRanking([...primeros,...ganadores]);
-  if(clasificados.length!==16) return [];
-
-  return crearCrucesPorRanking(clasificados,"O","segundaRonda");
 }
+
 
 /* RONDAS SIGUIENTES */
 
