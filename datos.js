@@ -3910,7 +3910,7 @@ const resultadosPlayoff = [
     visitante: "Alto Verde",
     golesLocal: 0,
     golesVisitante: 2
-  }
+  },
     {
     local: "Jorge Newbery",
     visitante: "Santa Ana",
@@ -3946,7 +3946,7 @@ const resultadosPlayoff = [
     visitante: "Villa Mitre",
     golesLocal: 0,
     golesVisitante: 1
-  }
+  },
 ];
 
 function generarClasificacionPlayoff() {
