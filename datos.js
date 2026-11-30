@@ -3947,6 +3947,13 @@ const resultadosPlayoff = [
     golesLocal: 0,
     golesVisitante: 1
   },
+    {
+    local: "Garmendia",
+    visitante: "San Ramón",
+    golesLocal: 0,
+    golesVisitante: 1
+  },
+  
 ];
 
 function generarClasificacionPlayoff() {
