@@ -3954,6 +3954,22 @@ const resultadosPlayoff = [
     golesVisitante: 1
   },
   
+    {
+    local: "Argentinos del Norte",
+    visitante: "Alto Verde",
+    golesLocal: 0,
+    golesVisitante: 0,
+    penalesLocal: 3,
+    penalesVisitante: 2
+  },
+  {
+    local: "Unión del Norte",
+    visitante: "Central Norte",
+    golesLocal: 1,
+    golesVisitante: 1,
+    penalesLocal: 1,
+    penalesVisitante: 3
+  },
 ];
 
 function generarClasificacionPlayoff() {
