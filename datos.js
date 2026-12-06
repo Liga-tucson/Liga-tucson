@@ -3970,6 +3970,13 @@ const resultadosPlayoff = [
     penalesLocal: 1,
     penalesVisitante: 3
   },
+  
+    {
+    local: "Deportivo Aguilares",
+    visitante: "San Lorenzo (SA)",
+    golesLocal: 1,
+    golesVisitante: 0
+  },
 ];
 
 function generarClasificacionPlayoff() {
