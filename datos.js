@@ -3978,10 +3978,10 @@ const resultadosPlayoff = [
     golesVisitante: 0
   },
     {
-    local: "Graneros",
-    visitante: "Jorge Newbery",
-    golesLocal: 1,
-    golesVisitante: 4
+    local: "Jorge Newbery",
+    visitante: "Graneros",
+    golesLocal: 4,
+    golesVisitante: 1
   },
   {
     local: "Estación Experimental",
