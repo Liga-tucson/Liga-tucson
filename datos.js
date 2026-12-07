@@ -3977,6 +3977,38 @@ const resultadosPlayoff = [
     golesLocal: 1,
     golesVisitante: 0
   },
+    {
+    local: "Graneros",
+    visitante: "Jorge Newbery",
+    golesLocal: 1,
+    golesVisitante: 4
+  },
+  {
+    local: "Estación Experimental",
+    visitante: "Villa Mitre",
+    golesLocal: 0,
+    golesVisitante: 0,
+    penalesLocal: 5,
+    penalesVisitante: 4
+  },
+  {
+    local: "Concepción FC",
+    visitante: "San Ramón",
+    golesLocal: 2,
+    golesVisitante: 1
+  },
+  {
+    local: "San Fernando",
+    visitante: "Atlético Concepción",
+    golesLocal: 1,
+    golesVisitante: 2
+  },
+  {
+    local: "Unión Simoca",
+    visitante: "San Antonio",
+    golesLocal: 2,
+    golesVisitante: 0
+  },
 ];
 
 function generarClasificacionPlayoff() {
