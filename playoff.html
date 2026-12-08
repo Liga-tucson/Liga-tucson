@@ -788,12 +788,42 @@ function crearOctavos(primeraRonda){
 /* RONDAS SIGUIENTES */
 
 function crearSiguienteRonda(partidos,rondaAnterior,prefijo,rondaActual){
+
   if(!partidos.length) return [];
 
-  const ganadores=partidos.map(p=>obtenerGanador(p,rondaAnterior));
-  if(ganadores.some(g=>!g)) return [];
+  const ganadores=partidos
+    .map(p=>obtenerGanador(p,rondaAnterior))
+    .filter(Boolean);
 
-  return crearCrucesPorRanking(ganadores,prefijo,rondaActual);
+  if(ganadores.length!==partidos.length) return [];
+
+  // CUARTOS DE FINAL: CRUCES OFICIALES
+  if(rondaActual==="cuartos"){
+
+    const crucesOficiales=[
+      ["Deportivo Aguilares","Unión Simoca"],
+      ["Central Norte","Jorge Newbery"],
+      ["Concepción FC","Estación Experimental"],
+      ["Argentinos del Norte","Atlético Concepción"]
+    ];
+
+    const buscarEquipo=nombre=>
+      ganadores.find(e=>nombreEquipo(e)===nombre);
+
+    return crucesOficiales.map((cruce,index)=>({
+      id:"CF-"+(index+1),
+      local:buscarEquipo(cruce[0]),
+      visitante:buscarEquipo(cruce[1]),
+      ronda:"cuartos"
+    })).filter(p=>p.local && p.visitante);
+  }
+
+  // SEMIFINALES Y FINAL
+  return crearCrucesPorRanking(
+    ganadores,
+    prefijo,
+    rondaActual
+  );
 }
 
 /* ESCUDOS */
