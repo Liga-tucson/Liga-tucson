@@ -4009,6 +4009,24 @@ const resultadosPlayoff = [
     golesLocal: 2,
     golesVisitante: 0
   },
+    {
+    local: "Central Norte",
+    visitante: "Jorge Newbery",
+    golesLocal: 0,
+    golesVisitante: 5
+  },
+  {
+    local: "Argentinos del Norte",
+    visitante: "Atlético Concepción",
+    golesLocal: 2,
+    golesVisitante: 3
+  },
+  {
+    local: "Concepción FC",
+    visitante: "Estación Experimental",
+    golesLocal: 1,
+    golesVisitante: 0
+  }
 ];
 
 function generarClasificacionPlayoff() {
