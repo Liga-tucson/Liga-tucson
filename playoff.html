@@ -787,44 +787,75 @@ function crearOctavos(primeraRonda){
 
 /* RONDAS SIGUIENTES */
 
-function crearSiguienteRonda(partidos,rondaAnterior,prefijo,rondaActual){
+
+function crearSiguienteRonda(partidos, rondaAnterior, prefijo, rondaActual){
 
   if(!partidos.length) return [];
 
-  const ganadores=partidos
-    .map(p=>obtenerGanador(p,rondaAnterior))
+  const ganadores = partidos
+    .map(p => obtenerGanador(p, rondaAnterior))
     .filter(Boolean);
 
-  if(ganadores.length!==partidos.length) return [];
+  // No avanzar hasta que estén definidos todos los ganadores
+  if(ganadores.length !== partidos.length) return [];
+
+  const buscarEquipo = nombre =>
+    ganadores.find(e => nombreEquipo(e) === nombre);
 
   // CUARTOS DE FINAL: CRUCES OFICIALES
-  if(rondaActual==="cuartos"){
+  if(rondaActual === "cuartos"){
 
-    const crucesOficiales=[
-      ["Deportivo Aguilares","Unión Simoca"],
-      ["Central Norte","Jorge Newbery"],
-      ["Concepción FC","Estación Experimental"],
-      ["Argentinos del Norte","Atlético Concepción"]
+    const crucesOficiales = [
+      ["Deportivo Aguilares", "Unión Simoca"],
+      ["Central Norte", "Jorge Newbery"],
+      ["Concepción FC", "Estación Experimental"],
+      ["Argentinos del Norte", "Atlético Concepción"]
     ];
 
-    const buscarEquipo=nombre=>
-      ganadores.find(e=>nombreEquipo(e)===nombre);
-
-    return crucesOficiales.map((cruce,index)=>({
-      id:"CF-"+(index+1),
-      local:buscarEquipo(cruce[0]),
-      visitante:buscarEquipo(cruce[1]),
-      ronda:"cuartos"
-    })).filter(p=>p.local && p.visitante);
+    return crucesOficiales.map((cruce,index) => ({
+      id: "CF-" + (index+1),
+      local: buscarEquipo(cruce[0]),
+      visitante: buscarEquipo(cruce[1]),
+      ronda: "cuartos"
+    })).filter(p => p.local && p.visitante);
   }
 
-  // SEMIFINALES Y FINAL
+  // SEMIFINALES: CRUCES OFICIALES
+  if(rondaActual === "semifinales" || rondaActual === "semifinal"){
+
+    const crucesOficiales = [
+      ["Concepción FC", ["Deportivo Aguilares", "Unión Simoca"]],
+      ["Jorge Newbery", "Atlético Concepción"]
+    ];
+
+    const ganadorAguilaresUnion =
+      buscarEquipo("Deportivo Aguilares") ||
+      buscarEquipo("Unión Simoca");
+
+    return [
+      {
+        id: "SF-1",
+        local: buscarEquipo("Concepción FC"),
+        visitante: ganadorAguilaresUnion,
+        ronda: "semifinales"
+      },
+      {
+        id: "SF-2",
+        local: buscarEquipo("Jorge Newbery"),
+        visitante: buscarEquipo("Atlético Concepción"),
+        ronda: "semifinales"
+      }
+    ].filter(p => p.local && p.visitante);
+  }
+
+  // RESTANTES RONDAS
   return crearCrucesPorRanking(
     ganadores,
     prefijo,
     rondaActual
   );
 }
+
 
 /* ESCUDOS */
 
