@@ -4027,6 +4027,12 @@ const resultadosPlayoff = [
     golesLocal: 1,
     golesVisitante: 0
   }
+  {
+  local: "Deportivo Aguilares",
+  visitante: "Unión Simoca",
+  golesLocal: 0,
+  golesVisitante: 1
+}
 ];
 
 function generarClasificacionPlayoff() {
